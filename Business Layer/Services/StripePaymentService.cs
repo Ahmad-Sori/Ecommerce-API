@@ -1,4 +1,4 @@
-﻿using Models.DTO.Results;
+﻿using Shared.DTO.Results;
 using Stripe;
 using Stripe.Checkout;
 

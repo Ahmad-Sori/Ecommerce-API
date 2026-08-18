@@ -1,10 +1,10 @@
 ﻿
 using Microsoft.Data.SqlClient;
 using System.Data;
-using Models;
+using Shared;
 using Data_Layer.Options;
 using System.Reflection.PortableExecutable;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 
 namespace Data_Layer.Data;

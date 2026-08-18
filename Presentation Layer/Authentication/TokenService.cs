@@ -1,8 +1,6 @@
 ﻿using Business_Layer.Business;
 using Microsoft.IdentityModel.Tokens;
-using Models.DTO.Models;
-using Models.Requests;
-using Models.Response;
+using Shared.DTO.Models;
 using PayoutsSdk.Core;
 using Presentation_Layer.Options;
 using System.IdentityModel.Tokens.Jwt;

@@ -1,6 +1,6 @@
 ﻿
 using System.Security.Claims;
-using Models;
+using Shared;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
 using Data_Layer.Data;
@@ -10,7 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using PayoutsSdk.Core;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 namespace Business_Layer.Business;
 

@@ -2,9 +2,9 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using System.Data;
-using Models;
+using Shared;
 using Data_Layer.Options;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 
 namespace Data_Layer.Data;

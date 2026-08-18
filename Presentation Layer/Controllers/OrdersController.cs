@@ -1,10 +1,10 @@
 ﻿using Enums;
-using Models;
+using Shared;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Business_Layer.Business;
 using Presentation_Layer.Extensions;
-using Models.Enums;
+using Shared.Enums;
 using Business_Layer.DTO;
 using Business_Layer.Services;
 using Stripe;
@@ -15,7 +15,7 @@ using ProjectOrder = Business_Layer.Business.Order;
 using ProjectUser = Business_Layer.Business.User;
 using Presentation_Layer.Policies;
 using Microsoft.AspNetCore.RateLimiting;
-using Models.DTO.Requests;
+using Shared.DTO.Requests;
 
 namespace Presentation_Layer.Controllers;
 

@@ -5,7 +5,7 @@ using Business_Layer.Business;
 using Microsoft.AspNetCore.RateLimiting;
 using Presentation_Layer.Policies;
 using Presentation_Layer.Extensions;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 namespace Presentation_Layer.Controllers;
 

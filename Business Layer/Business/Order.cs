@@ -7,8 +7,8 @@ using Business_Layer.DTO;
 using Business_Layer.Services;
 using Enums;
 using Business_Layer.Interfaces;
-using Models.DTO.Models;
-using Models.DTO.Results;
+using Shared.DTO.Models;
+using Shared.DTO.Results;
 
 namespace Business_Layer.Business;
 

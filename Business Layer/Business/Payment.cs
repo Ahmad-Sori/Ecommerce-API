@@ -1,13 +1,13 @@
 ﻿using System.Text;
 using System.Text.Json;
-using Models;
+using Shared;
 using Data_Layer.Data;
 using System.Net.Http.Headers;
 using Enums;
 using Business_Layer.DTO;
 using Stripe.Climate;
 using Business_Layer.Interfaces;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 namespace Business_Layer.Business;
 

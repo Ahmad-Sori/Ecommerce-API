@@ -1,14 +1,14 @@
 ﻿using Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Models;
+using Shared;
 using Business_Layer.Business;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 using Presentation_Layer.Extensions;
 using Business_Layer.Services;
 using Presentation_Layer.Policies;
 using Microsoft.AspNetCore.RateLimiting;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 namespace Presentation_Layer.Controllers;
 

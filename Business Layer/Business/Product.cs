@@ -11,11 +11,11 @@ using Microsoft.Extensions.Logging;
 using Data_Layer.Data;
 using System.Reflection.Metadata.Ecma335;
 using System.Threading.Tasks;
-using Models;
+using Shared;
 using System.ComponentModel.DataAnnotations;
 using static System.Net.Mime.MediaTypeNames;
 using Business_Layer.Interfaces;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 
 namespace Business_Layer.Business;

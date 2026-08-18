@@ -3,10 +3,10 @@ using Microsoft.Data.SqlClient;
 using System.ComponentModel;
 using System.Data;
 using Microsoft.Extensions.Logging;
-using Models.Enums;
+using Shared.Enums;
 using Data_Layer.Options;
-using Models.DTO.Models;
-using Models.DTO.Results;
+using Shared.DTO.Models;
+using Shared.DTO.Results;
 
 namespace Data_Layer.Data;
 

@@ -32,7 +32,7 @@ JwtOptions.Issuer = jwtSection.GetRequiredSection("Issuer").Value!;
 JwtOptions.Audience = jwtSection.GetRequiredSection("Audience").Value!;
 JwtOptions.SigningKey = jwtSection.GetRequiredSection("SigningKey").Value!;
 JwtOptions.Expires = jwtSection.GetValue<double>("Expires");
-SystemOptions.ImagesFolderPath = systemSection.GetRequiredSection("ImagesFolderPath").Value!;
+//SystemOptions.ImagesFolderPath = systemSection.GetRequiredSection("ImagesFolderPath").Value!;
 
 builder.Services.AddOpenApi();
 

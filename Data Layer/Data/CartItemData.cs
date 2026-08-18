@@ -1,10 +1,10 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
 using System.Collections.Generic;
-using Models;
+using Shared;
 using Microsoft.Extensions.Logging;
 using Data_Layer.Options;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 namespace Data_Layer.Data;
 

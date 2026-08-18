@@ -1,13 +1,13 @@
 ﻿using Data_Layer.Options;
 using Microsoft.Data.SqlClient;
-using Models;
+using Shared;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 namespace Data_Layer.Data
 {

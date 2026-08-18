@@ -2,13 +2,13 @@
 
 using Data_Layer.Data;
 using Microsoft.Extensions.Logging;
-using Models;
+using Shared;
 using System.Data;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text;
 using Business_Layer.Interfaces;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 namespace Business_Layer.Business;
 
 public class Cart : IOwnable

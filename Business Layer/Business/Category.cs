@@ -1,12 +1,12 @@
 ﻿
 using Microsoft.Extensions.Caching.Memory;
-using Models;
+using Shared;
 using Microsoft.AspNetCore.Http;
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 using Data_Layer.Data;
 using Enums;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 
 namespace Business_Layer.Business;

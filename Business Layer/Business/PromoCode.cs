@@ -1,10 +1,10 @@
 ﻿using Enums;
-using Models;
+using Shared;
 using Data_Layer.Data;
 using System.Runtime.CompilerServices;
 using System.Numerics;
 using Business_Layer.Interfaces;
-using Models.DTO.Models;
+using Shared.DTO.Models;
 
 namespace Business_Layer.Business;
 

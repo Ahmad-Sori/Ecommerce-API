@@ -6,11 +6,11 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Presentation_Layer.Authentication;
-using Models.Response;
 using Microsoft.AspNetCore.RateLimiting;
 using Presentation_Layer.Policies;
 using Presentation_Layer.Extensions;
-using Models.DTO.Requests;
+using Shared.DTO.Requests;
+using Shared.DTO.Response;
 
 namespace Presentation_Layer.Controllers;
 

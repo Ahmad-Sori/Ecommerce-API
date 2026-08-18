@@ -8,8 +8,8 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Models.DTO.Models;
-using Models.DTO.Requests;
+using Shared.DTO.Models;
+using Shared.DTO.Requests;
 
 namespace Business_Layer.Services
 {
