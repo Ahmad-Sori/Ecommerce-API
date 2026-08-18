@@ -3,10 +3,9 @@ using Microsoft.Data.SqlClient;
 using System.Data;
 
 using Models;
-using Models.DTO;
 using System.Collections.Generic;
 using Data_Layer.Options;
-using Models.DTO;
+using Models.DTO.Models;
 
 
 namespace Data_Layer.Data;

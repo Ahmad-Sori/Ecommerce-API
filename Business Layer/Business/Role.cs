@@ -1,5 +1,5 @@
 ﻿using Data_Layer.Data;
-using Models.DTO;
+using Models.DTO.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;

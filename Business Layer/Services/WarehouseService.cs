@@ -1,8 +1,6 @@
 ﻿using Business_Layer.Business;
-using Models.DTO;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Models.Requests;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +8,8 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Models.DTO.Models;
+using Models.DTO.Requests;
 
 namespace Business_Layer.Services
 {

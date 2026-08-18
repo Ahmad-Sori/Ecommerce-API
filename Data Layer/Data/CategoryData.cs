@@ -4,7 +4,7 @@ using Data_Layer.Options;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using Models;
-using Models.DTO;
+using Models.DTO.Models;
 
 namespace Data_Layer.Data;
 

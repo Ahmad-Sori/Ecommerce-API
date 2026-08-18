@@ -7,8 +7,8 @@ using System.Data;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text;
-using Models.DTO;
 using Business_Layer.Interfaces;
+using Models.DTO.Models;
 namespace Business_Layer.Business;
 
 public class Cart : IOwnable

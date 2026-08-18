@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Models;
 using Microsoft.Extensions.Logging;
 using Data_Layer.Options;
-using Models.DTO;
+using Models.DTO.Models;
 
 namespace Data_Layer.Data;
 

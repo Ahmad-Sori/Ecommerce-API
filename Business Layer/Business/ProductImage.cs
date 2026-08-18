@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Data_Layer.Data;
-using Models.DTO;
+using Models.DTO.Models;
 
 namespace Business_Layer.Business
 {

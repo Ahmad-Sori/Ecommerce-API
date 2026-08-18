@@ -14,8 +14,8 @@ using System.Threading.Tasks;
 using Models;
 using System.ComponentModel.DataAnnotations;
 using static System.Net.Mime.MediaTypeNames;
-using Models.DTO;
 using Business_Layer.Interfaces;
+using Models.DTO.Models;
 
 
 namespace Business_Layer.Business;
@@ -141,35 +141,48 @@ public class Product : IOwnable
         return false;
     }
 
-    public async Task<ProductImage> UploadImage(IFormFile image)
+    public async Task<ProductImage?> UploadImage(IFormFile? image, string webRootPath, CancellationToken cancellationToken = default)
     {
-        string fullFolderPath = $"Images/ProductImage/{this.Id}";
-        string imageName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
-        string fullImagePath = fullFolderPath + "/" + imageName;
-
-        if (!Directory.Exists(fullFolderPath))
+        if (image == null || image.Length == 0)
         {
-            Directory.CreateDirectory(fullFolderPath);
+            return null;
         }
 
-        using (var stream = new FileStream(fullImagePath, FileMode.Create))
+        string relativeFolderPath = Path.Combine("Images", "ProductImage", this.Id.ToString());
+        string absoluteFolderPath = Path.Combine(webRootPath, relativeFolderPath);
+
+        if (!Directory.Exists(absoluteFolderPath))
         {
-            await image.CopyToAsync(stream);
+            Directory.CreateDirectory(absoluteFolderPath);
         }
 
-        ProductImage productImage = new ProductImage();
+        string imageName = $"{Guid.NewGuid()}{Path.GetExtension(image.FileName)}";
+        string absoluteImagePath = Path.Combine(absoluteFolderPath, imageName);
 
-        productImage.Url = fullImagePath;
-        productImage.ProductId = this.Id;
+        string relativeImagePath = Path.Combine(relativeFolderPath, imageName).Replace("\\", "/");
+
+        using (var stream = new FileStream(absoluteImagePath, FileMode.Create))
+        {
+            await image.CopyToAsync(stream, cancellationToken);
+        }
+
+        ProductImage productImage = new ProductImage
+        {
+            Url = relativeImagePath,
+            ProductId = this.Id
+        };
 
         if (await productImage.Save())
         {
             return productImage;
         }
-        else
+
+        if (File.Exists(absoluteImagePath))
         {
-            return null!;
+            File.Delete(absoluteImagePath);
         }
+
+        return null;
     }
 
     public bool SetMainImage(ProductImage productImage)

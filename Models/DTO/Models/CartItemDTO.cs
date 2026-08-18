@@ -4,13 +4,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Models.Requests
+namespace Models.DTO.Models
 {
-    public class UpdatePromocodeRequest
+    public class CartItemDTO
     {
         public int Id { get; set; }
         public int Quantity { get; set; }
-        public DateTime ExpiryDate { get; set; }
-        public bool IsEnable { get; set; }
+        public int CartId { get; set; }
+        public int ProductId { get; set; }
+        public int? PromoCodeId { get; set; }
     }
 }

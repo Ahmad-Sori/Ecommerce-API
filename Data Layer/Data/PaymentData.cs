@@ -1,5 +1,4 @@
-﻿using Models.DTO;
-using Data_Layer.Options;
+﻿using Data_Layer.Options;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
@@ -7,6 +6,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Models.DTO.Models;
 
 namespace Data_Layer.Data
 {

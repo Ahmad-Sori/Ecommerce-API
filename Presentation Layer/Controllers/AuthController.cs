@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Business_Layer.Business;
-using Models.Requests;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -10,6 +9,8 @@ using Presentation_Layer.Authentication;
 using Models.Response;
 using Microsoft.AspNetCore.RateLimiting;
 using Presentation_Layer.Policies;
+using Presentation_Layer.Extensions;
+using Models.DTO.Requests;
 
 namespace Presentation_Layer.Controllers;
 
@@ -39,17 +40,15 @@ public class AuthController : ControllerBase
     {
         ProjectUser user = await ProjectUser.Get(request.email);
 
-        var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-
         if (user == null)
         {
-            _logger.LogWarning("Failed login attempt (email not found). Email={Email}, IP={IP}", request.email, ip);
+            _logger.LogWarning("Failed login attempt (email not found). Email={Email}, IP={IP}", request.email, HttpContext.GetIp());
             return Unauthorized("Invalid credentials");
         }
 
         if (!BCryptHelper.Verify(request.password, user.HashedPassword))
         {
-            _logger.LogWarning("Failed login attempt (invalid password). Email={Email}, IP={IP}", request.email, ip);
+            _logger.LogWarning("Failed login attempt (invalid password). Email={Email}, IP={IP}", request.email, HttpContext.GetIp());
             return Unauthorized("Invalid credentials");
         }
 
@@ -62,7 +61,7 @@ public class AuthController : ControllerBase
             return Problem("Something went wrong", statusCode: StatusCodes.Status500InternalServerError);
         }
 
-        _logger.LogInformation("Successful login. UserId={UserId}, Email={Email}, IP={IP}", user.Id, user.Email, ip);
+        _logger.LogInformation("Successful login. UserId={UserId}, Email={Email}, IP={IP}", user.Id, user.Email, HttpContext.GetIp());
 
         return Ok(new TokenResponse
         {

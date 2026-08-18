@@ -5,8 +5,8 @@ using System.Data;
 using Microsoft.Extensions.Logging;
 using Models.Enums;
 using Data_Layer.Options;
-using Models.Results;
-using Models.DTO;
+using Models.DTO.Models;
+using Models.DTO.Results;
 
 namespace Data_Layer.Data;
 

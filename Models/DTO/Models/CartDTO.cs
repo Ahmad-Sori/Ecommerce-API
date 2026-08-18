@@ -4,12 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Models.DTO
+namespace Models.DTO.Models
 {
-    public class ProductImageDTO
+    public class CartDTO
     {
         public int Id { get; set; }
-        public string Url { get; set; }
-        public int ProductId { get; set; }
+        public int UserId { get; set; }
     }
 }

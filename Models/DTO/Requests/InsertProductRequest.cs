@@ -1,4 +1,4 @@
-﻿namespace Models.Requests;
+﻿namespace Models.DTO.Requests;
 
 public class InsertProductRequest
 {

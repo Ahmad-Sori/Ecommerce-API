@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Models.DTO
+namespace Models.DTO.Models
 {
-    public class RoleDTO
+    public class CategoryDTO
     {
         public int Id { get; set; }
         public string Name { get; set; }

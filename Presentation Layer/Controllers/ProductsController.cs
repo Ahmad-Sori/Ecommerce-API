@@ -4,13 +4,14 @@ using Microsoft.AspNetCore.Mvc;
 using Business_Layer.Business;
 using Data_Layer.Data;
 using Business_Layer.Services;
-using Models.Requests;
 using Presentation_Layer.Extensions;
 using Models.DTO;
 using ProjectUser = Business_Layer.Business.User;
 using Presentation_Layer.Policies;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Text.Json;
+using Presentation_Layer.Options;
+using Models.DTO.Requests;
 
 namespace Presentation_Layer.Controllers;
 
@@ -204,7 +205,7 @@ public class ProductsController : ControllerBase
             return Forbid();
         }
 
-        ProductImage productImage = await product.UploadImage(image);
+        ProductImage? productImage = await product.UploadImage(image, SystemOptions.ImagesFolderPath);
 
         if (productImage == null)
         {

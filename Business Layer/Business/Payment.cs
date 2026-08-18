@@ -6,8 +6,8 @@ using System.Net.Http.Headers;
 using Enums;
 using Business_Layer.DTO;
 using Stripe.Climate;
-using Models.DTO;
 using Business_Layer.Interfaces;
+using Models.DTO.Models;
 
 namespace Business_Layer.Business;
 

@@ -9,8 +9,8 @@ using Enums;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
-using Models.DTO;
 using PayoutsSdk.Core;
+using Models.DTO.Models;
 
 namespace Business_Layer.Business;
 

@@ -5,10 +5,10 @@ using Data_Layer.Data;
 using System.Net.Http.Headers;
 using Business_Layer.DTO;
 using Business_Layer.Services;
-using Models.DTO;
 using Enums;
-using Models.Results;
 using Business_Layer.Interfaces;
+using Models.DTO.Models;
+using Models.DTO.Results;
 
 namespace Business_Layer.Business;
 

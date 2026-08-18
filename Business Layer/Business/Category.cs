@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 using Data_Layer.Data;
 using Enums;
-using Models.DTO;
+using Models.DTO.Models;
 
 
 namespace Business_Layer.Business;
@@ -16,7 +16,16 @@ public class Category
     private EnRecordMode Mode;
 
     public int Id { get; protected set; }
-    public string Name { get; set; }
+
+    private string _name;
+    public string Name
+    {
+        get => _name;
+        set
+        {
+            _name = value?.Trim();
+        }
+    }
 
     public CategoryDTO DTO => new CategoryDTO
     {
@@ -27,7 +36,7 @@ public class Category
     public Category()
     {
         Id = 0;
-        Name = null!;
+        Name = null;
 
         Mode = EnRecordMode.Add;
     }

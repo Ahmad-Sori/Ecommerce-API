@@ -1,6 +1,6 @@
 ﻿using Enums;
 
-namespace Models.Requests;
+namespace Models.DTO.Requests;
 
 public class AddPromocodeRequest
 {

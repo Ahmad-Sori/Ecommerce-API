@@ -1,5 +1,5 @@
 ﻿using Data_Layer.Data;
-using Models.DTO;
+using Models.DTO.Models;
 
 namespace Business_Layer.Business
 {

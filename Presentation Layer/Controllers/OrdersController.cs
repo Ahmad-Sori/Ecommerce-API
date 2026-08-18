@@ -7,7 +7,6 @@ using Presentation_Layer.Extensions;
 using Models.Enums;
 using Business_Layer.DTO;
 using Business_Layer.Services;
-using Models.Requests;
 using Stripe;
 using Stripe.Checkout;
 using StripeEvent = Stripe.Event;
@@ -16,6 +15,7 @@ using ProjectOrder = Business_Layer.Business.Order;
 using ProjectUser = Business_Layer.Business.User;
 using Presentation_Layer.Policies;
 using Microsoft.AspNetCore.RateLimiting;
+using Models.DTO.Requests;
 
 namespace Presentation_Layer.Controllers;
 

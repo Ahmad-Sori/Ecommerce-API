@@ -1,4 +1,4 @@
-﻿using Models.DTO;
+﻿using Models.DTO.Models;
 using Models.Enums;
 using System;
 using System.Collections.Generic;

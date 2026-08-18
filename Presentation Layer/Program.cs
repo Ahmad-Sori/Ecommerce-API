@@ -22,6 +22,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var stripeSection = builder.Configuration.GetSection("Stripe");
 var jwtSection = builder.Configuration.GetSection("Jwt");
+var systemSection = builder.Configuration.GetSection("System");
 
 string warehouseApiBaseUrl = builder.Configuration.GetRequiredSection("WarehouseApiBaseUrl").Value!;
 ConnectionStrings.Default = builder.Configuration.GetRequiredSection("ConnectionString").Value!;
@@ -31,6 +32,7 @@ JwtOptions.Issuer = jwtSection.GetRequiredSection("Issuer").Value!;
 JwtOptions.Audience = jwtSection.GetRequiredSection("Audience").Value!;
 JwtOptions.SigningKey = jwtSection.GetRequiredSection("SigningKey").Value!;
 JwtOptions.Expires = jwtSection.GetValue<double>("Expires");
+SystemOptions.ImagesFolderPath = systemSection.GetRequiredSection("ImagesFolderPath").Value!;
 
 builder.Services.AddOpenApi();
 
@@ -133,7 +135,7 @@ builder.Services.AddRateLimiter(options =>
          context => RateLimitHelper.ByIp(context, 60));
 
     options.AddPolicy(RateLimitPolicies.CreatePaymentSession,
-        context => RateLimitHelper.ByIp(context, 1));
+        context => RateLimitHelper.ByUser(context, 1));
 });
 
 builder.Services.AddScoped<StripePaymentService>();

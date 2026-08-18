@@ -1,6 +1,6 @@
 ﻿using Business_Layer.Business;
 using Microsoft.IdentityModel.Tokens;
-using Models.DTO;
+using Models.DTO.Models;
 using Models.Requests;
 using Models.Response;
 using PayoutsSdk.Core;

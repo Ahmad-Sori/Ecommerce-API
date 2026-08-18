@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using Models;
 using Business_Layer.Business;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
-using Models.DTO;
 using Presentation_Layer.Extensions;
 using Business_Layer.Services;
 using Presentation_Layer.Policies;
 using Microsoft.AspNetCore.RateLimiting;
+using Models.DTO.Models;
 
 namespace Presentation_Layer.Controllers;
 
@@ -105,7 +105,7 @@ public class CartsController : ControllerBase
     [EnableRateLimiting(RateLimitPolicies.Write)]
     [Authorize]
     [HttpPost("{cartId}/items/{productId}")]
-    public async Task<IActionResult> Add(int cartId, int productId)
+    public async Task<IActionResult> AddItem(int cartId, int productId)
     {
         Cart cart = await Cart.GetByCartId(cartId);
 

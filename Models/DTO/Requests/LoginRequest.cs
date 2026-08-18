@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Models.Requests;
+namespace Models.DTO.Requests;
 
 public class LoginRequest
 {

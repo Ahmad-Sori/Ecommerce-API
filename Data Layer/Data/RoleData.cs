@@ -1,6 +1,6 @@
 ﻿using Data_Layer.Options;
 using Microsoft.Data.SqlClient;
-using Models.DTO;
+using Models.DTO.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;

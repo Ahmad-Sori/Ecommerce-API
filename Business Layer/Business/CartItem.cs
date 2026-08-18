@@ -6,7 +6,7 @@ using System.Net.Http.Headers;
 using Microsoft.Extensions.Logging;
 using Data_Layer.Data;
 using Enums;
-using Models.DTO;
+using Models.DTO.Models;
 
 namespace Business_Layer.Business;
 
@@ -15,10 +15,20 @@ public class CartItem
     private EnRecordMode Mode;
 
     public int Id { get; protected set; }
-    public int Quantity { get; set; }
     public int CartId { get; init; }
     public int ProductId { get; init; }
     public int? PromoCodeId { get; private set; }
+
+    private int _quantity;
+    public int Quantity
+    {
+        get => _quantity;
+        set
+        {
+            _quantity = value <= 0 ? 1 : value;
+        }
+    }
+
 
     public CartItemDTO DTO => new CartItemDTO
     {

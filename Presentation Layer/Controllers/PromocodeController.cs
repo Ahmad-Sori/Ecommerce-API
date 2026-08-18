@@ -5,9 +5,9 @@ using Microsoft.AspNetCore.Mvc;
 using Business_Layer.Business;
 using Models.DTO;
 using Presentation_Layer.Extensions;
-using Models.Requests;
 using Presentation_Layer.Policies;
 using Microsoft.AspNetCore.RateLimiting;
+using Models.DTO.Requests;
 
 namespace Presentation_Layer.Controllers;
 
@@ -58,6 +58,8 @@ public class PromocodeController : ControllerBase
             UserId = User.GetUserId(),
             IsEnable = false
         };
+
+
 
         if (!await promocode.Save())
         {

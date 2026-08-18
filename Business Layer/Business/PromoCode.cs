@@ -3,8 +3,8 @@ using Models;
 using Data_Layer.Data;
 using System.Runtime.CompilerServices;
 using System.Numerics;
-using Models.DTO;
 using Business_Layer.Interfaces;
+using Models.DTO.Models;
 
 namespace Business_Layer.Business;
 
@@ -160,50 +160,5 @@ public class PromoCode : IOwnable
     {
         IsEnable = !IsEnable;
     }
-
-    //private async Task<string> VerifyPromoCode(AddPromocode promoCode)
-    //{
-    //    decimal productPrice = await ProductsBusiness.GetMyProductPriceById(promoCode.productId);
-
-    //    if (productPrice == -1)
-    //    {
-    //        return "Product Not Found!";
-    //    }
-    //    if (promoCode.expiryDate < DateTime.UtcNow.AddHours(1))
-    //    {
-    //        return "Expiry date Must be 1 hours older than the current time";
-    //    }
-    //    if (promoCode.discount < 0.5m)
-    //    {
-    //        return "Discount must be greater than 0.5";
-    //    }
-    //    if (!Enum.IsDefined(typeof(DiscountType), promoCode.discountType))
-    //    {
-    //        return "Invalid Discount Type";
-    //    }
-    //    if (promoCode.discountType == DiscountType.Fixed && productPrice - promoCode.discount < 1)
-    //    {
-    //        return "Price after discount must be 1 Dollar at least";
-    //    }
-    //    if (promoCode.discountType == DiscountType.Percent && productPrice - promoCode.discount / 100 < 1)
-    //    {
-    //        return "Price after discount must be 1 Dollar at least";
-    //    }
-    //    if (promoCode.count < 1 || promoCode.count > 1000)
-    //    {
-    //        return "count must be between 1 - 1000";
-    //    }
-    //    if (promoCode.code.Length < 5 || promoCode.code.Length > 12)
-    //    {
-    //        return "Code length must be between 5 - 12 letters";
-    //    }
-    //    if (promoCode.code.Contains(" "))
-    //    {
-    //        return "Code text should not contains Spaces";
-    //    }
-
-    //    return string.Empty;
-    //}
-
 
 }
