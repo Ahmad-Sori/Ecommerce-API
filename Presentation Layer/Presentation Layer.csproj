@@ -25,7 +25,6 @@
     <Folder Include="Filters\" />
     <Folder Include="Images\CategoryImage\" />
     <Folder Include="Images\ProductImage\" />
-    <Folder Include="Middlewares\" />
   </ItemGroup>
 
   <ItemGroup>

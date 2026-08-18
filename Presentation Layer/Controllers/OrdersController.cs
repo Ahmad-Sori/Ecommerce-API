@@ -26,12 +26,14 @@ public class OrdersController : ControllerBase
     private readonly WarehouseService _warehouseService;
     private readonly StripePaymentService _stripeService;
     private readonly IAuthorizationService _authorizationService;
+    private readonly ILogger<OrdersController> _logger;
 
-    public OrdersController(WarehouseService warehouseService, StripePaymentService stripeService, IAuthorizationService authorizationService)
+    public OrdersController(WarehouseService warehouseService, StripePaymentService stripeService, IAuthorizationService authorizationService, ILogger<OrdersController> logger)
     {
         this._warehouseService = warehouseService;
         this._stripeService = stripeService;
         this._authorizationService = authorizationService;
+        this._logger = logger;
     }
 
 
@@ -59,6 +61,11 @@ public class OrdersController : ControllerBase
         {
             case EnCreateOrderResult.Success:
                 {
+                    _logger.LogInformation(
+                    "Order created successfully. OrderId: {OrderId}, CartId: {CartId}, UserId: {UserId}, TotalAmount: {TotalAmount}",
+                    op.Order!.Id, cart.Id, cart.UserId, op.Order.TotalPrice
+                    );
+
                     return CreatedAtAction(nameof(GetById), new { productId = op.Order!.Id }, op.Order.DTO);
                 }
 
@@ -157,7 +164,7 @@ public class OrdersController : ControllerBase
 
 
 
-    [EnableRateLimiting(RateLimitPolicies.UserRead)]
+    [EnableRateLimiting(RateLimitPolicies.CreatePaymentSession)]
     [Authorize]
     [HttpPost("{orderId}/pay")]
     public async Task<IActionResult> CreateCheckout([FromBody] PaymentRequest request, int orderId)
@@ -176,6 +183,9 @@ public class OrdersController : ControllerBase
 
         if (order.Status != EnOrderStatus.Pending)
         {
+            _logger.LogWarning("Payment request rejected for OrderId: {OrderId}. Current status: {Status}",
+                order.Id, order.Status);
+
             return BadRequest("This order is no longer eligible for payment processing");
         }
 
@@ -183,11 +193,16 @@ public class OrdersController : ControllerBase
 
         if (payment != null)
         {
+            _logger.LogInformation("Reusing existing payment session for OrderId: {OrderId}, PaymentId: {PaymentId}",
+                order.Id, payment.Id);
+
             return Ok(new { sessionUrl = payment.SessionUrl });
         }
 
         if (!await _warehouseService.Health())
         {
+            _logger.LogError("Payment checkout aborted: Warehouse service health check failed for OrderId: {OrderId}",
+                order.Id);
             return Problem("Payment Processing Failed", statusCode: StatusCodes.Status503ServiceUnavailable);
         }
 
@@ -199,6 +214,9 @@ public class OrdersController : ControllerBase
 
         if (!sessionResult.Success)
         {
+            _logger.LogError("Stripe Checkout Session creation failed for OrderId: {OrderId}.",
+                order.Id);
+
             return Problem("Payment Processing Failed", statusCode: StatusCodes.Status500InternalServerError);
         }
 
@@ -206,8 +224,14 @@ public class OrdersController : ControllerBase
 
         if (!await payment.Save())
         {
+            _logger.LogCritical("Failed to save payment record to database for OrderId: {OrderId}, StripeSessionId: {SessionId}",
+                order.Id, sessionResult.SessionId);
+
             return Problem("Payment Processing Failed", statusCode: StatusCodes.Status500InternalServerError);
         }
+
+        _logger.LogInformation("Payment Checkout Session created. OrderId: {OrderId}, UserId: {UserId}, Amount: {Amount}, SessionId: {SessionId}",
+            order.Id, order.UserId, order.TotalPrice, sessionResult.SessionId);
 
         return Ok(new { sessionUrl = sessionResult.SessionUrl });
     }
@@ -223,6 +247,7 @@ public class OrdersController : ControllerBase
 
         if (!Request.Headers.TryGetValue("Stripe-Signature", out var signatureHeader))
         {
+            _logger.LogWarning("Potential unauthorized Webhook attempt from IP: {IP}", HttpContext.GetIp());
             return BadRequest("Something went wrong");
         }
 
@@ -236,6 +261,7 @@ public class OrdersController : ControllerBase
         }
         catch (StripeException e)
         {
+            _logger.LogWarning("Suspicious Webhook hit missing Stripe-Signature from IP: {IP}", HttpContext.GetIp());
             return BadRequest("Something went wrong");
         }
 
@@ -245,17 +271,17 @@ public class OrdersController : ControllerBase
                 {
                     if (stripeEvent.Data.Object is not Session expiredSession)
                     {
+                        _logger.LogWarning("Invalid payload for CheckoutSessionExpired. EventId: {EventId}", stripeEvent.Id);
                         break;
                     }
 
                     Payment expiredPayment = await Payment.GetById(expiredSession.Id);
 
-                    if (expiredPayment == null)
+                    if (expiredPayment != null && expiredPayment.Status == EnPaymentStatus.Pending)
                     {
-                        break;
+                        await expiredPayment.Cancel();
+                        _logger.LogInformation("Cancelled expired payment session. SessionId: {SessionId}", expiredSession.Id);
                     }
-
-                    await expiredPayment.Cancel();
 
                     break;
                 }
@@ -264,13 +290,21 @@ public class OrdersController : ControllerBase
                 {
                     if (stripeEvent.Data.Object is not Session session)
                     {
+                        _logger.LogWarning("Invalid payload for CheckoutSessionCompleted. EventId: {EventId}", stripeEvent.Id);
                         break;
                     }
 
                     Payment payment = await Payment.GetById(session.Id);
 
-                    if (payment == null || payment.IsLocked)
+                    if (payment == null)
                     {
+                        _logger.LogWarning("Payment record not found for SessionId: {SessionId}", session.Id);
+                        break;
+                    }
+
+                    if (payment.Status != EnPaymentStatus.Pending)
+                    {
+                        _logger.LogInformation("Payment SessionId: {SessionId} is already processed or locked.", session.Id);
                         break;
                     }
 
@@ -279,18 +313,34 @@ public class OrdersController : ControllerBase
                     if (!isPaid)
                     {
                         await payment.Cancel();
+                        _logger.LogWarning("Checkout session completed without 'paid' status. SessionId: {SessionId}", session.Id);
                         break;
                     }
 
                     if (!await _warehouseService.ReserveProductsInWarehouseAsync(payment.OrderId))
                     {
-                        await _stripeService.RefundPaymentAsync(session.PaymentIntentId);
+                        _logger.LogCritical("Warehouse reservation failed for OrderId: {OrderId}. Attempting automatic refund for PaymentIntentId: {PaymentIntentId}",
+                        payment.OrderId, session.PaymentIntentId);
+
+                        var refundResult = await _stripeService.RefundPaymentAsync(session.PaymentIntentId);
+
+                        if (!refundResult.Success)
+                        {
+                            _logger.LogCritical("CRITICAL CRASH: Automatic refund failed for OrderId: {OrderId}, PaymentIntentId: {PaymentIntentId}, ErrorMessage: {Message}. Manual intervention required!",
+                            payment.OrderId, session.PaymentIntentId, refundResult.ErrorMessage);
+
+                            return Problem("Warehouse reservation and refund processing failed", statusCode: StatusCodes.Status500InternalServerError);
+                        }
+
+                        _logger.LogInformation("Refund processed and payment cancelled for OrderId: {OrderId}", payment.OrderId);
                         await payment.Cancel();
                         break;
                     }
 
                     if (!await payment.Complete())
                     {
+
+                        _logger.LogCritical("Failed to mark Payment as Complete in database for PaymentId: {PaymentId}", payment.Id);
                         return Problem("Internal Server Error", statusCode: StatusCodes.Status500InternalServerError);
                     }
 

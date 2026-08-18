@@ -85,23 +85,6 @@ public class User
         return new User(dto);
     }
 
-    public static async Task<User> Get(string email, string password)
-    {
-        UserDTO dto = await UserData.GetByEmail(email);
-
-        if (dto == null)
-        {
-            return null;
-        }
-
-        if (!BCryptHelper.Verify(password, dto.HashedPassword))
-        {
-            return null;
-        }
-
-        return new User(dto);
-    }
-
     public async Task<bool> Save()
     {
 

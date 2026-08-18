@@ -10,6 +10,7 @@ using Models.DTO;
 using ProjectUser = Business_Layer.Business.User;
 using Presentation_Layer.Policies;
 using Microsoft.AspNetCore.RateLimiting;
+using System.Text.Json;
 
 namespace Presentation_Layer.Controllers;
 
@@ -19,12 +20,16 @@ public class ProductsController : ControllerBase
 {
     private readonly WarehouseService _warehouseService;
     private readonly IAuthorizationService _authorizationService;
+    private readonly ILogger<ProductsController> _logger;
 
-    public ProductsController(WarehouseService warehouseService, IAuthorizationService authorizationService)
+    public ProductsController(WarehouseService warehouseService, IAuthorizationService authorizationService, ILogger<ProductsController> logger)
     {
         this._warehouseService = warehouseService;
         this._authorizationService = authorizationService;
+        this._logger = logger;
     }
+
+
 
     [EnableRateLimiting(RateLimitPolicies.LargePublicRead)]
     [AllowAnonymous]
@@ -134,7 +139,6 @@ public class ProductsController : ControllerBase
 
 
     [EnableRateLimiting(RateLimitPolicies.Write)]
-
     [Authorize(Roles = "Seller")]
     [HttpPut]
     public async Task<IActionResult> Update([FromBody] UpdateProductRequest dto)
@@ -151,6 +155,14 @@ public class ProductsController : ControllerBase
             return Forbid();
         }
 
+        var oldValues = new
+        {
+            product.Name,
+            product.Price,
+            product.CategoryId,
+            product.Description
+        };
+
         product.Name = dto.Name;
         product.Description = dto.Description;
         product.CategoryId = dto.CategoryId;
@@ -160,6 +172,10 @@ public class ProductsController : ControllerBase
         {
             return Problem("Something went wrong", statusCode: StatusCodes.Status500InternalServerError);
         }
+
+        _logger.LogInformation("Seller {SellerId} updated Product {ProductId}. OldValues: {@OldValues}, NewValues: {@NewValues}",
+            product.UserId, product.Id, oldValues, dto
+        );
 
         return NoContent();
     }

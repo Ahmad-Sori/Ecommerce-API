@@ -37,7 +37,7 @@ public class PromocodeController : ControllerBase
             return NotFound("Product not found");
         }
 
-        if (!(await _authorizationService.AuthorizeAsync(User, product, AuthorizationPolicies.AdminOrOwnerSellerPolicy)).Succeeded)
+        if (!(await _authorizationService.AuthorizeAsync(User, product, AuthorizationPolicies.ResourceOwnerPolicy)).Succeeded)
         {
             return Forbid();
         }
@@ -84,7 +84,7 @@ public class PromocodeController : ControllerBase
             return NotFound("Promocode not found");
         }
 
-        if (!(await _authorizationService.AuthorizeAsync(User, promocode, AuthorizationPolicies.AdminOrOwnerSellerPolicy)).Succeeded)
+        if (!(await _authorizationService.AuthorizeAsync(User, promocode, AuthorizationPolicies.ResourceOwnerPolicy)).Succeeded)
         {
             return Forbid();
         }
@@ -124,7 +124,7 @@ public class PromocodeController : ControllerBase
             return NotFound();
         }
 
-        if (!(await _authorizationService.AuthorizeAsync(User, promocode, AuthorizationPolicies.AdminOrOwnerSellerPolicy)).Succeeded)
+        if (!(await _authorizationService.AuthorizeAsync(User, promocode, AuthorizationPolicies.ResourceOwnerPolicy)).Succeeded)
         {
             return Forbid();
         }

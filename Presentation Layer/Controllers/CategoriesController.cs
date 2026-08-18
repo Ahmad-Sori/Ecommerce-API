@@ -5,6 +5,7 @@ using Business_Layer.Business;
 using Models.DTO;
 using Microsoft.AspNetCore.RateLimiting;
 using Presentation_Layer.Policies;
+using Presentation_Layer.Extensions;
 
 namespace Presentation_Layer.Controllers;
 
@@ -12,6 +13,13 @@ namespace Presentation_Layer.Controllers;
 [Route("api/categories")]
 public class CategoriesController : ControllerBase
 {
+    private readonly ILogger<CategoriesController> _logger;
+
+    public CategoriesController(ILogger<CategoriesController> logger)
+    {
+        this._logger = logger;
+    }
+
 
     [EnableRateLimiting(RateLimitPolicies.LargePublicRead)]
     [AllowAnonymous]
@@ -57,10 +65,13 @@ public class CategoriesController : ControllerBase
             Name = dto.Name
         };
 
+
         if (!await category.Save())
         {
             return Problem("Something went wrong", statusCode: StatusCodes.Status500InternalServerError);
         }
+
+        _logger.LogInformation("Admin with Id = {0} Add Category = {1}", User.GetUserIdAsString(), category);
 
         return Ok(new
         {
@@ -82,12 +93,24 @@ public class CategoriesController : ControllerBase
             return NotFound();
         }
 
+        var oldInfo = new
+        {
+            Name = category.Name
+        };
+
         category.Name = dto.Name;
 
         if (!await category.Save())
         {
             return Problem("Something went wrong", statusCode: StatusCodes.Status500InternalServerError);
         }
+
+        var newInfo = new
+        {
+            Name = category.Name
+        };
+
+        _logger.LogInformation("Admin with Id = {0} Change Category With CategoryId = {1} From {2} To {3}", User.GetUserIdAsString(), category.Id, oldInfo, newInfo);
 
         return NoContent();
     }

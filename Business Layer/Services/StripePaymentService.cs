@@ -35,21 +35,28 @@ namespace Business_Layer.Services
             };
 
             var service = new SessionService();
-            var result = new CheckoutSessionCreateResult();
 
             try
             {
                 var session = await service.CreateAsync(options);
-                result.SessionId = session.Id;
-                result.SessionUrl = session.Url;
-                result.Success = true;
+
+                return new CheckoutSessionCreateResult
+                {
+                    SessionId = session.Id,
+                    SessionUrl = session.Url,
+                    Success = true
+                };
+
             }
             catch (Exception)
             {
-                result.Success = false;
+                return new CheckoutSessionCreateResult
+                {
+                    Success = false
+                };
             }
 
-            return result;
+            
         }
 
         public async Task<RefundResult> RefundPaymentAsync(string paymentIntentId)

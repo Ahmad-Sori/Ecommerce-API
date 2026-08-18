@@ -16,6 +16,7 @@ using System.Threading.RateLimiting;
 using Presentation_Layer.Policies;
 using Presentation_Layer.Extensions;
 using Presentation_Layer.Helper;
+using Presentation_Layer.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -130,6 +131,9 @@ builder.Services.AddRateLimiter(options =>
 
     options.AddPolicy(RateLimitPolicies.Webhook,
          context => RateLimitHelper.ByIp(context, 60));
+
+    options.AddPolicy(RateLimitPolicies.CreatePaymentSession,
+        context => RateLimitHelper.ByIp(context, 1));
 });
 
 builder.Services.AddScoped<StripePaymentService>();
@@ -158,7 +162,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+
 app.UseHttpsRedirection();
+
+app.UseMiddleware<ForbidResponseLoggingMiddleware>();
 
 app.UseRateLimiter();
 
@@ -166,6 +173,7 @@ app.UseCors("EcommerceCorsPolicy");
 
 app.UseAuthentication();
 app.UseAuthorization();
+
 
 app.MapControllers();
 

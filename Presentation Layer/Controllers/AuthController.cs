@@ -23,10 +23,12 @@ using BCryptHelper = BCrypt.Net.BCrypt;
 public class AuthController : ControllerBase
 {
     private readonly TokenService _tokenService;
+    private readonly ILogger<AuthController> _logger;
 
-    public AuthController(TokenService tokenService)
+    public AuthController(TokenService tokenService, ILogger<AuthController> logger)
     {
         this._tokenService = tokenService;
+        this._logger = logger;
     }
 
 
@@ -35,10 +37,19 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequest request)
     {
-        ProjectUser user = await ProjectUser.Get(request.email, request.password);
+        ProjectUser user = await ProjectUser.Get(request.email);
+
+        var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
         if (user == null)
         {
+            _logger.LogWarning("Failed login attempt (email not found). Email={Email}, IP={IP}", request.email, ip);
+            return Unauthorized("Invalid credentials");
+        }
+
+        if (!BCryptHelper.Verify(request.password, user.HashedPassword))
+        {
+            _logger.LogWarning("Failed login attempt (invalid password). Email={Email}, IP={IP}", request.email, ip);
             return Unauthorized("Invalid credentials");
         }
 
@@ -50,6 +61,8 @@ public class AuthController : ControllerBase
         {
             return Problem("Something went wrong", statusCode: StatusCodes.Status500InternalServerError);
         }
+
+        _logger.LogInformation("Successful login. UserId={UserId}, Email={Email}, IP={IP}", user.Id, user.Email, ip);
 
         return Ok(new TokenResponse
         {
@@ -107,23 +120,31 @@ public class AuthController : ControllerBase
     {
         ProjectUser user = await ProjectUser.Get(request.Email);
 
+
+        var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+
         if (user == null)
         {
+            _logger.LogWarning("Invalid refresh attempt (email not found). Email={Email}, IP={IP}", request.Email, ip);
             return Unauthorized("Invalid refresh request");
         }
 
         if (user.RefreshTokenRevokedAt != null)
         {
+            _logger.LogWarning("Refresh attempt using revoked token. Email={Email}, IP={IP}", request.Email, ip);
             return Unauthorized("Refresh token is revoked");
         }
 
         if (user.RefreshTokenExpireAt == null || user.RefreshTokenExpireAt <= DateTime.UtcNow)
         {
+            _logger.LogWarning("Refresh attempt using expired token. Email={Email}, IP={IP}", request.Email, ip);
             return Unauthorized("Refresh token expired");
         }
 
         if (!BCryptHelper.Verify(request.RefreshToken, user.HashedRefreshToken))
         {
+            _logger.LogWarning("Refresh attempt using invalid token. Email={Email}, IP={IP}", request.Email, ip);
             return Unauthorized("Invalid refresh token");
         }
 
@@ -135,6 +156,8 @@ public class AuthController : ControllerBase
         {
             return Problem("Something went wrong", statusCode: StatusCodes.Status500InternalServerError);
         }
+
+        _logger.LogInformation("Refresh tokens succeeded. UserId={UserId}, Email={Email}, IP={IP}", user.Id, user.Email, ip);
 
         return Ok(new TokenResponse
         {

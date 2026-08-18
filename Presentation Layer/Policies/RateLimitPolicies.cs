@@ -10,5 +10,6 @@
         public const string Upload = "Upload";
         public const string ExternalOperation = "ExternalOperation";
         public const string Webhook = "Webhook";
+        public const string CreatePaymentSession = "CreatePaymentSession";
     }
 }

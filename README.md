@@ -1,6 +1,6 @@
 🛒 Multi-Vendor Ecommerce Platform
 
-Integrated with PayPal & Multi-Warehouse Inventory System
+Integrated with Payment Gateway & Multi-Warehouse Inventory System
 
 Refactoring Old Business
 
